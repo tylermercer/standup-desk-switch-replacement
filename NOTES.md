@@ -38,12 +38,17 @@ from straight on.
       usually means it stays put. If so, the desk could keep moving until it is
       switched off or reaches a limit. The spring-return version is
       (ON)-OFF-(ON), the "G" variant on the spec sheet, with the same dimensions.
-- [ ] **RJ45 pinout.** Which pins mean up, down and common?
-- [ ] **Is the old controller just two plain switches?** If it has active
-      electronics, a bare toggle will not work. Unplug it, then use a multimeter
-      to see which pins connect when each arrow is pressed.
+- [x] Plug type: **10P10C ("RJ50")**, not RJ45. A clear photo shows 10 contacts.
+      The new cable needs a 10P10C plug; do not use an Ethernet cable.
+- [ ] **Which wire is common?** Only three wires are used (purple, green, black),
+      so the two switches should share one. Find the wire that connects to both
+      switches, with a multimeter or by following the traces on the circuit board.
+- [ ] **Does the circuit board hold anything besides the two switches?** The
+      photos only show its edge.
+- [x] Is the old controller just two plain switches? Yes: opened it up
+      2026-12-15, reported as only switches and wires. A plain toggle can replace it.
 
-An RJ45 plug does not mean it is Ethernet. Do not plug the desk or the new
+The plug is not Ethernet. Do not plug the desk or the new
 switch into network equipment.
 
 ### Decisions
@@ -53,7 +58,7 @@ switch into network equipment.
 
 ## Decided
 
-- **Keep the old controller and its cable intact**, and make a new RJ45 cable
+- **Keep the old controller and its cable intact**, and make a new cable
   for the toggle. The desk's reset needs both arrows held at once, which one
   toggle cannot do, so the old controller gets plugged in for resets.
 - **Reuse the two existing desk holes** (circled in teal). Both look chipped;
@@ -90,6 +95,18 @@ while the sheet says black, so check the key sizes.
 - Reset, per the label: hold both arrows until it beeps, lower the desk to its
   lowest level, and it beeps again.
 
+### Old controller wiring (read from a clear photo of the plug)
+
+Pin 1 is on the left with the contacts facing you and the cable pointing down.
+
+| Wire | Plug pin (of 10) | Function |
+|---|---|---|
+| Green | 4 | unknown |
+| Black | 5 | unknown |
+| Purple | 6 | unknown |
+
+The board end is a white 8-position connector with only those three wires.
+
 ## Draft design
 
 - One-piece box, **76 x 66 x 28 mm**, closed on the front, back, sides and bottom.
@@ -124,7 +141,8 @@ Setting `check=true` shows only where those parts hit the box. Empty is good.
 
 ## Next steps
 
-1. Take the measurements and test the toggle and the old controller.
+1. Take the measurements, check whether the toggle springs back, and work out
+   which wires are up, down and common.
 2. Update the model, export again and recheck the fit.
 3. Create the GitHub repo.
 4. Print at the library.
