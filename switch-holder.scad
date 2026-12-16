@@ -3,22 +3,26 @@
 // Axes: x = width, y = depth (0 = front face), z = height (top rim touches desk).
 // Print as modelled, floor on the bed. All units mm.
 
-/* [MEASURE THESE - currently estimated from photos] */
-hole_spacing   = 60;   // desk screw holes, center to center
-hole_from_face = 28;   // desk screw holes to the front face of the box
+/* [Desk: scaled from photos with a credit card, about +/- 1 mm] */
+hole_spacing   = 51;   // desk screw holes, center to center
+hole_from_face = 25;   // desk screw holes to desk edge; box face is flush with it
+slot           = 3;    // side-to-side screw slot length, to absorb that error
+
+/* [MEASURE THESE - currently guesses] */
 screw_grip     = 6;    // plastic between screw head and desk
 screw_d        = 4.8;  // clearance hole for screw shank
 screw_head_d   = 9.5;  // recess for screw head + driver
 cable_d        = 5.8;  // new cable's outer jacket
 
 /* [Box] */
+width    = 70;
 height   = 28;
 depth    = 66;
 wall     = 2.5;
 floor_t  = 2.5;
 panel_t  = 3;          // front wall; must leave thread for the nut
 corner_r = 5;
-post_d   = 14;         // screw posts
+post_d   = 16;         // screw posts
 
 /* [Switch: Adam Tech SW-T2 spec sheet] */
 bushing_d   = 6.3;     // 6.0 + print clearance
@@ -30,7 +34,6 @@ tab_depth   = 2.2;     // blind, so it is hidden from the front
 show_parts = false;    // ghost switch, glue and wire nuts
 check      = false;    // output only where those parts hit the box
 
-width    = hole_spacing + post_d + 2;
 switch_z = floor_t + (height - floor_t) / 2;
 tie_h    = height - cable_d - 0.5;
 eps = 0.01;
@@ -39,6 +42,10 @@ $fn = 64;
 module rounded(w, d, h, r) {
     linear_extrude(h) translate([-w/2, 0])
         offset(r) offset(-r) square([w, d]);
+}
+
+module slotted(d, h) {
+    hull() for (s = [-1, 1]) translate([s*slot/2, 0, 0]) cylinder(d = d, h = h);
 }
 
 module holder() {
@@ -60,8 +67,8 @@ module holder() {
         }
         for (s = [-1, 1]) translate([s*hole_spacing/2, hole_from_face, 0]) {
             // 0.2 mm skin bridges the recess when printing; the screw punches through
-            translate([0, 0, height - screw_grip + 0.2]) cylinder(d = screw_d, h = screw_grip);
-            translate([0, 0, -eps]) cylinder(d = screw_head_d, h = height - screw_grip);
+            translate([0, 0, height - screw_grip + 0.2]) slotted(screw_d, screw_grip);
+            translate([0, 0, -eps]) slotted(screw_head_d, height - screw_grip);
         }
         // switch bushing, and blind pocket for the washer's locking tab
         translate([0, -eps, switch_z]) rotate([-90, 0, 0]) cylinder(d = bushing_d, h = panel_t + 1);
@@ -84,7 +91,7 @@ module parts() {
     translate([0, -5.8, switch_z]) rotate([-90, 0, 0]) cylinder(d = 5.9, h = 5.8 + back);
     translate([0, -5.8, switch_z]) rotate([78, 0, 0]) cylinder(d = 3, h = 11);
     // three wire nuts, 11 x 21
-    for (p = [[-14.5, 7], [14.5, 7], [-16, 38]])
+    for (p = [[-15, 35], [15, 35], [-26.5, 35]])
         translate([p[0], p[1], floor_t + 5.6]) rotate([-90, 0, 0]) cylinder(d = 11, h = 21);
 }
 
