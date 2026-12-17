@@ -8,10 +8,12 @@ hole_spacing   = 51;   // desk screw holes, center to center
 hole_from_face = 25;   // desk screw holes to desk edge; box face is flush with it
 slot           = 3;    // side-to-side screw slot length, to absorb that error
 
-/* [MEASURE THESE - currently guesses] */
-screw_grip     = 6;    // plastic between screw head and desk
-screw_d        = 4.8;  // clearance hole for screw shank
-screw_head_d   = 9.5;  // recess for screw head + driver
+/* [Screws: 20 mm long, 4.2 mm thread, 8 mm head; desktop is about 24 mm] */
+screw_grip     = 6;    // plastic between screw head and desk; 14 mm goes into the desk
+screw_d        = 4.8;  // clearance hole for screw thread
+screw_head_d   = 9.5;  // recess for screw head
+
+/* [MEASURE THIS - currently a guess] */
 cable_d        = 5.8;  // new cable's outer jacket
 
 /* [Box] */

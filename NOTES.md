@@ -1,12 +1,12 @@
 # Standing desk switch: project notes
 
 Replacing the up/down button controller on a Bestar standing desk with a toggle
-switch in a 3D-printed enclosure. Last updated 2026-12-15.
+switch in a 3D-printed enclosure. Last updated 2026-12-16.
 
 - Todoist: [Design switch holder](https://app.todoist.com/app/task/design-switch-holder-6j4rjxjC7PJmCXPC)
 - Model: `switch-holder.scad` (exports to `switch-holder.stl`)
 
-**Status: first draft. Do not print yet.** Screw and cable sizes are still guesses.
+**Status: first draft. Do not print yet.** The cable size is still a guess.
 
 ## Still to find out
 
@@ -14,26 +14,17 @@ switch in a 3D-printed enclosure. Last updated 2026-12-15.
 
 | # | What | Draft value | Variable |
 |---|---|---|---|
-| 1 | Screw shank diameter | 4.8 mm hole | `screw_d` |
-| 2 | Screw head diameter | 9.5 mm recess | `screw_head_d` |
-| 3 | Screw length and desktop thickness | screw looks 16-18 mm | `screw_grip` (6 mm) |
-| 4 | New cable's outer diameter | 5.8 mm | `cable_d` |
-
-For #3, the screw enters the desk by its length minus `screw_grip`: about
-10-12 mm in the draft. It must not reach the top surface.
-
-No ruler: a credit card is 85.6 x 54.0 mm. Photograph it flat beside the holes,
-from straight on.
+| 1 | New cable's outer diameter | 5.8 mm | `cable_d` |
 
 ### Electrical
 
 - [x] Plug type: **10P10C ("RJ50")**, not RJ45. A clear photo shows 10 contacts.
       The new cable needs a 10P10C plug; do not use an Ethernet cable.
-- [ ] **Which wire is common?** Only three wires are used (purple, green, black),
-      so the two switches should share one. Find the wire that connects to both
-      switches, with a multimeter or by following the traces on the circuit board.
-- [ ] **Does the circuit board hold anything besides the two switches?** The
-      photos only show its edge.
+- [x] Shared wire: **purple (pin 6)**, from tracing the circuit board.
+- [x] Up and down: **black (pin 5) is up**, confirmed on the board 2026-12-16 (its
+      trace goes to the left button, which is up). That leaves **green (pin 4)** as
+      down.
+- [x] The circuit board holds only two push buttons and the connector.
 - [x] Is the old controller just two plain switches? Yes: opened it up
       2026-12-15, reported as only switches and wires. A plain toggle can replace it.
 
@@ -42,7 +33,7 @@ switch into network equipment.
 
 ### Decisions
 
-- [ ] GitHub repo name, and private or public.
+None open.
 
 ## Decided
 
@@ -92,6 +83,9 @@ while the sheet says black, so check the key sizes.
 
 - Screw holes: about **51 mm** apart and **25 mm** from the front edge. Scaled from
   two photos with a credit card; expect about +/- 1 mm.
+- Desktop thickness: about **24 mm** (23.8-24.6 mm from a photo).
+- Mounting screws (2): about 20 mm long under the head, 4.2 mm thread, 8 mm pan
+  head. With `screw_grip` at 6 mm they go 14 mm into the desk, leaving about 10 mm.
 - **Maximum enclosure depth: 85.6 mm** from the desk's front edge to the leg
   bracket (measured as just over one credit card length). This has to cover the
   box, any setback from the edge, and the cable's bend behind the box.
@@ -104,11 +98,26 @@ Pin 1 is on the left with the contacts facing you and the cable pointing down.
 
 | Wire | Plug pin (of 10) | Function |
 |---|---|---|
-| Green | 4 | unknown |
-| Black | 5 | unknown |
-| Purple | 6 | unknown |
+| Green | 4 | Down (SW2) |
+| Black | 5 | Up (SW1) |
+| Purple | 6 | **Common** (both buttons) |
 
 The board end is a white 8-position connector with only those three wires.
+
+How it was traced: purple's pad joins the copper mesh that covers the board, which
+feeds both buttons. Black and green each have their own trace to one button.
+
+### Wiring the toggle
+
+The wire colors on the toggle do not match the old cable. Go by pin number.
+
+| Toggle wire | New cable pin |
+|---|---|
+| Black (center terminal) | 6 (common) |
+| Whichever connects to black with the lever **up** | 5 (up) |
+| The other one | 4 (down) |
+
+Find the "up" wire with a multimeter. Insulate the seven unused cable wires.
 
 ## Draft design
 
@@ -145,8 +154,6 @@ Setting `check=true` shows only where those parts hit the box. Empty is good.
 
 ## Next steps
 
-1. Take the remaining measurements and work out
-   which wires are up, down and common.
+1. Order the 10P10C cable and measure its outer diameter.
 2. Update the model, export again and recheck the fit.
-3. Create the GitHub repo.
-4. Print at the library.
+3. Print at the library.
