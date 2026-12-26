@@ -6,7 +6,8 @@ switch in a 3D-printed enclosure. Last updated 2026-12-25.
 - Todoist: [Design switch holder](https://app.todoist.com/app/task/design-switch-holder-6j4rjxjC7PJmCXPC)
 - Model: `switch-holder.scad` (exports to `switch-holder.stl`)
 
-**Status: first draft. Do not print yet.** The cable size is still a guess.
+**Status: ready to print once the cable diameter is confirmed.** The model uses
+Winford's listed 6.2 mm; measure the real cable with calipers when it arrives.
 
 ## Still to find out
 
@@ -14,7 +15,7 @@ switch in a 3D-printed enclosure. Last updated 2026-12-25.
 
 | # | What | Draft value | Variable |
 |---|---|---|---|
-| 1 | New cable's outer diameter | 5.8 mm | `cable_d` |
+| 1 | New cable's outer diameter (confirm with calipers) | 6.2 mm, Winford's listing | `cable_d` |
 
 ### Electrical
 
@@ -116,13 +117,21 @@ feeds both buttons. Black and green each have their own trace to one button.
 
 The wire colors on the toggle do not match the old cable. Go by pin number.
 
-| Toggle wire | New cable pin |
-|---|---|
-| Black (center terminal) | 6 (common) |
-| Whichever connects to black with the lever **up** | 5 (up) |
-| The other one | 4 (down) |
+New cable: Winford RJ50 10P10C, part CBM10R1TS-5 (5 ft, gray, no anti-snag boot),
+male to male, bought 2026-12-25 (details in the
+Shopping List task in Todoist). Round, shielded, 26 AWG, wired straight through.
+Cut off one plug; the other plugs into the control box.
 
-Find the "up" wire with a multimeter. Insulate the seven unused cable wires.
+| Toggle wire | New cable pin | Cable wire color (per Winford) |
+|---|---|---|
+| Black (center terminal) | 6 (common) | White-Brown |
+| Whichever connects to black with the lever **up** | 5 (up) | Green |
+| The other one | 4 (down) | White-Green |
+
+The colors are Winford's published chart. Check each with a multimeter, from the
+plug's contact to the cut wire, before connecting anything. Find the toggle's "up"
+wire with the multimeter too. Insulate the seven unused wires and the shield
+(foil and any bare drain wire) so nothing touches.
 
 ## Draft design
 
@@ -130,7 +139,7 @@ Find the "up" wire with a multimeter. Insulate the seven unused cable wires.
   The top is open and the desk covers it, so there is no separate lid.
 - Screws go up through two posts. The heads sit in recesses in the bottom.
   Holes are slotted 1.5 mm each way, side to side.
-- The cable leaves through a slot at the top of the back wall, with a zip-tie
+- The cable leaves through a slot at the top of the back wall (cable plus 0.4 mm), with a zip-tie
   anchor inside for strain relief.
 - The tab washer goes on the front, its tab through a small hole in the front
   wall. The washer covers the hole.
@@ -161,6 +170,7 @@ Setting `check=true` shows only where those parts hit the box. Empty is good.
 
 ## Next steps
 
-1. Order the 10P10C cable and measure its outer diameter.
-2. Update the model, export again and recheck the fit.
+1. ~~Order the 10P10C cable.~~ Ordered 2026-12-25.
+2. When it arrives, measure its outer diameter. If it isn't 6.2 mm, update
+   `cable_d`, export again and recheck the fit.
 3. Print at the library.

@@ -13,8 +13,9 @@ screw_grip     = 6;    // plastic between screw head and desk; 12.7 mm goes into
 screw_d        = 4.8;  // clearance hole for screw thread
 screw_head_d   = 9.5;  // recess for screw head
 
-/* [MEASURE THIS - currently a guess] */
-cable_d        = 5.8;  // new cable's outer jacket
+/* [Cable: Winford RJ50 10P10C, listed 6.2 mm; confirm with calipers] */
+cable_d        = 6.2;  // new cable's outer jacket
+cable_gap      = 0.4;  // print clearance in the exit slot
 
 /* [Box] */
 width    = 70;
@@ -79,8 +80,9 @@ module holder() {
         translate([0, -eps, switch_z]) rotate([-90, 0, 0]) cylinder(d = bushing_d, h = panel_t + 1);
         translate([-tab_w/2, -eps, switch_z + tab_offset - tab_t/2]) cube([tab_w, panel_t + 1, tab_t]);
         // cable exit: slot in the back rim, closed off by the desk
-        hull() for (z = [height - cable_d/2, height + cable_d])
-            translate([0, depth - wall - eps, z]) rotate([-90, 0, 0]) cylinder(d = cable_d, h = wall + 1);
+        exit_d = cable_d + cable_gap;
+        hull() for (z = [height - exit_d/2, height + exit_d])
+            translate([0, depth - wall - eps, z]) rotate([-90, 0, 0]) cylinder(d = exit_d, h = wall + 1);
         // zip-tie tunnel
         translate([-10, depth - wall - 5.5, tie_h - 4]) cube([20, 4, 2]);
     }
