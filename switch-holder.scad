@@ -3,13 +3,13 @@
 // Axes: x = width, y = depth (0 = front face), z = height (top rim touches desk).
 // Print as modelled, floor on the bed. All units mm.
 
-/* [Desk: scaled from photos with a credit card, about +/- 1 mm] */
-hole_spacing   = 51;   // desk screw holes, center to center
-hole_from_face = 25;   // desk screw holes to desk edge; box face is flush with it
-slot           = 3;    // side-to-side screw slot length, to absorb that error
+/* [Desk: measured with calipers 2026-12-25; holes are 2.9 mm] */
+hole_spacing   = 52.3; // center to center (49.44 inside edges, 55.2 outside edges)
+hole_from_face = 27.9; // hole center to desk edge (26.4 to near edge); box face is flush
+slot           = 1.5;  // side-to-side screw slot length, for positioning error
 
-/* [Screws: 20 mm long, 4.2 mm thread, 8 mm head; desktop is about 24 mm] */
-screw_grip     = 6;    // plastic between screw head and desk; 14 mm goes into the desk
+/* [Screws: 18.7 mm under the head, 4.2 mm thread, 7.8 mm head; desktop is 26 mm] */
+screw_grip     = 6;    // plastic between screw head and desk; 12.7 mm goes into the desk
 screw_d        = 4.8;  // clearance hole for screw thread
 screw_head_d   = 9.5;  // recess for screw head
 
@@ -26,11 +26,14 @@ panel_t  = 3;          // front wall; must leave thread for the nut
 corner_r = 5;
 post_d   = 16;         // screw posts
 
-/* [Switch: Adam Tech SW-T2 spec sheet] */
-bushing_d   = 6.3;     // 6.0 + print clearance
-tab_d       = 2.8;     // 2.4 + print clearance
-tab_offset  = 6.4;
-tab_depth   = 2.2;     // blind, so it is hidden from the front
+/* [Switch: measured with calipers 2026-12-25 unless noted] */
+bushing_d   = 6.3;     // 5.8 measured + print clearance
+tab_w       = 2.7;     // 2.3 + print clearance
+tab_t       = 1.2;     // 0.8 + print clearance
+tab_offset  = 6.7;     // bushing center to tab center: 2.93 + 4.15 - 0.4
+// Mounting, back to front: rear nut 1.5, lock washer 1.15, panel, tab washer 0.7,
+// front nut 1.5. That uses 7.85 of the 8.6 mm thread.
+// The tab washer's 2.6 mm tab goes through the panel; the washer covers the hole.
 
 /* [View] */
 show_parts = false;    // ghost switch, glue and wire nuts
@@ -72,10 +75,9 @@ module holder() {
             translate([0, 0, height - screw_grip + 0.2]) slotted(screw_d, screw_grip);
             translate([0, 0, -eps]) slotted(screw_head_d, height - screw_grip);
         }
-        // switch bushing, and blind pocket for the washer's locking tab
+        // switch bushing, and hole for the front washer's locking tab
         translate([0, -eps, switch_z]) rotate([-90, 0, 0]) cylinder(d = bushing_d, h = panel_t + 1);
-        translate([0, panel_t - tab_depth, switch_z + tab_offset]) rotate([-90, 0, 0])
-            cylinder(d = tab_d, h = tab_depth + eps);
+        translate([-tab_w/2, -eps, switch_z + tab_offset - tab_t/2]) cube([tab_w, panel_t + 1, tab_t]);
         // cable exit: slot in the back rim, closed off by the desk
         hull() for (z = [height - cable_d/2, height + cable_d])
             translate([0, depth - wall - eps, z]) rotate([-90, 0, 0]) cylinder(d = cable_d, h = wall + 1);
@@ -85,16 +87,16 @@ module holder() {
 }
 
 module parts() {
-    back = panel_t + 2.6;                       // washer + rear nut
+    back = panel_t + 2.65;                      // lock washer + rear nut
     translate([0, back, switch_z]) {
-        translate([-3.95, 0, -6.6]) cube([7.9, 9.5, 13.2]);
+        translate([-3.45, 0, -6.4]) cube([6.9, 9.5, 12.8]);  // depth from spec sheet
         translate([-7, 4.5, -9]) cube([14, 33.5, 18]);       // glue + margin
     }
     translate([0, -5.8, switch_z]) rotate([-90, 0, 0]) cylinder(d = 5.9, h = 5.8 + back);
     translate([0, -5.8, switch_z]) rotate([78, 0, 0]) cylinder(d = 3, h = 11);
-    // three wire nuts, 11 x 21
-    for (p = [[-15, 35], [15, 35], [-26.5, 35]])
-        translate([p[0], p[1], floor_t + 5.6]) rotate([-90, 0, 0]) cylinder(d = 11, h = 21);
+    // three wire nuts, 11.2 x 21.5
+    for (p = [[-15, 37], [15, 37], [-26.5, 37]])
+        translate([p[0], p[1], floor_t + 5.6]) rotate([-90, 0, 0]) cylinder(d = 11.2, h = 21.5);
 }
 
 if (check) intersection() { holder(); parts(); }

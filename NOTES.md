@@ -1,7 +1,7 @@
 # Standing desk switch: project notes
 
 Replacing the up/down button controller on a Bestar standing desk with a toggle
-switch in a 3D-printed enclosure. Last updated 2026-12-16.
+switch in a 3D-printed enclosure. Last updated 2026-12-25.
 
 - Todoist: [Design switch holder](https://app.todoist.com/app/task/design-switch-holder-6j4rjxjC7PJmCXPC)
 - Model: `switch-holder.scad` (exports to `switch-holder.stl`)
@@ -56,14 +56,17 @@ None open.
 
 ### Switch
 
-From the Adam Tech SW-T2-2X-A-A2-M1 spec sheet. The actual switch has a red body,
-while the sheet says black, so check the key sizes.
+Measured with calipers 2026-12-25, except where it says spec sheet (Adam Tech
+SW-T2-2X-A-A2-M1; the real switch is red, the sheet says black).
 
 | Feature | Size |
 |---|---|
-| Body | 13.2 x 7.9 x 9.5 mm deep, plus 4 mm terminals |
-| Bushing | M6x0.75, 8.8 mm long |
-| Panel holes | 6.0 mm, plus 2.4 mm for the locking tab, 6.4 mm apart |
+| Body | 12.8 x 6.85 mm; depth hidden by hot glue (sheet: 9.5 mm); 5.2 mm clear of glue |
+| Bushing | 5.8 mm across the threads, 8.6 mm threaded; 0.3 mm deep keyway groove |
+| Nuts (2) | 1.5 mm thick, 8 mm across flats |
+| Tab washer | 0.7 mm thick, 5.85 mm hole, 12.1 mm outside; tab 2.3 x 0.8 mm, sticks out 2.6 mm, far side 4.15 mm from the hole's edge (center 6.7 mm from bushing center) |
+| Lock washer (inner teeth) | 1.15 mm thick, 10.3 mm outside |
+| Panel holes | 6.3 mm round for the bushing; 2.7 x 1.2 mm slot for the tab, 6.7 mm above |
 | Lever | 11 mm long, 3 mm diameter, 24 degree total swing |
 | Wires | red, black (center terminal), green |
 
@@ -73,7 +76,7 @@ while the sheet says black, so check the key sizes.
 |---|---|
 | Hot glue collar | 15.5 x 11 mm |
 | Top of switch body to end of glue | 30-33 mm, bending to one side |
-| Wire nuts (3) | 21 mm long x 11 mm diameter |
+| Wire nuts (3) | 21.5 mm long x 11.2 mm diameter (calipers) |
 
 ### Desk
 
@@ -81,11 +84,13 @@ while the sheet says black, so check the key sizes.
 - Reset, per the label: hold both arrows until it beeps, lower the desk to its
   lowest level, and it beeps again.
 
-- Screw holes: about **51 mm** apart and **25 mm** from the front edge. Scaled from
-  two photos with a credit card; expect about +/- 1 mm.
-- Desktop thickness: about **24 mm** (23.8-24.6 mm from a photo).
-- Mounting screws (2): about 20 mm long under the head, 4.2 mm thread, 8 mm pan
-  head. With `screw_grip` at 6 mm they go 14 mm into the desk, leaving about 10 mm.
+- Screw holes (calipers, 2026-12-25): 2.9 mm across; inside edges 49.44 mm apart,
+  outside edges 55.2 mm, so **52.3 mm** center to center. Near edge 26.4 mm from the
+  desk's front edge, so centers are **27.9 mm** back. (Earlier photo estimates were
+  51 and 25 mm.)
+- Desktop thickness: **26 mm** (calipers).
+- Mounting screws (2): 18.7 mm under the head, 4.2 mm thread, 7.8 mm pan head. With
+  `screw_grip` at 6 mm they go 12.7 mm into the desk, leaving about 13 mm.
 - **Maximum enclosure depth: 85.6 mm** from the desk's front edge to the leg
   bracket (measured as just over one credit card length). This has to cover the
   box, any setback from the edge, and the cable's bend behind the box.
@@ -127,14 +132,16 @@ Find the "up" wire with a multimeter. Insulate the seven unused cable wires.
   Holes are slotted 1.5 mm each way, side to side.
 - The cable leaves through a slot at the top of the back wall, with a zip-tie
   anchor inside for strain relief.
-- The switch's locking tab fits a hidden pocket inside the front wall.
+- The tab washer goes on the front, its tab through a small hole in the front
+  wall. The washer covers the hole.
 - Checked in software: stand-ins for the switch, glue and three wire nuts fit
   without touching the box. Loose wire and the nuts on the bushing were not modelled.
 
 ### Switch assembly order
 
-Body, rear nut, locking washer (tab facing forward), front wall, front nut.
-Leave off the small star washer; thread length is tight.
+Body, rear nut, toothed lock washer, front wall, tab washer (tab into the small
+hole), front nut. Run the rear nut all the way back to the body: the stack uses
+7.85 of the 8.6 mm thread, so there is little to spare.
 
 ### Printing and cost
 
